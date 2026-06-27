@@ -1,4 +1,25 @@
-/.claude/
+# macOS metadata files are local filesystem noise and should never enter source control.
+.DS_Store
 /.DS_Store
-/CLAUDE.md
 
+# Dependency directories are restored from manifests instead of committed.
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Environment files can contain secrets, API keys, and machine-specific settings.
+.env
+.env.local
+.env.*.local
+
+# Build outputs and logs are generated artifacts, not source.
+dist/
+build/
+*.log
+
+# Editor settings stay local unless the project explicitly adds shared workspace configuration.
+.vscode/
+
+/.claude/
+/CLAUDE.md
