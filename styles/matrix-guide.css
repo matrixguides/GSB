@@ -28,60 +28,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Compact Header */
-.compact-header {
-  position: relative;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  background: var(--hero-dark);
-  overflow: hidden;
-}
-.compact-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,159,73,.15), transparent 60%);
-}
-.compact-header-bg {
-  background-image: url("../assets/images/matrix-guide-hero.jpg");
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.35;
-}
-.compact-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-}
-.compact-header-content {
-  position: relative; z-index: 1;
-  padding: 0 48px; max-width: 1200px; margin: 0 auto; width: 100%;
-}
-.header-eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--phosphor); margin-bottom: 12px;
-}
-.header-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(32px, 3.5vw, 44px); line-height: 1.0;
-  color: #fff; font-weight: 400; margin-bottom: 10px;
-}
-.header-lede {
-  font-size: 15px; color: rgba(255,255,255,.6);
-  max-width: 480px; line-height: 1.5;
-}
-
 /* Guide App */
-.guide-app { display: flex; position: relative; }
+.guide-app { display: flex; min-height: 100vh; position: relative; }
 
 /* Sidebar */
 .sidebar {
@@ -117,11 +65,11 @@ body {
 
 /* Main Content */
 .main-content {
-  flex: 1; padding: 48px 64px 80px; max-width: 900px; min-height: calc(100vh - 300px);
+  flex: 1; padding: 40px 64px 80px; max-width: 900px; min-height: 100vh;
 }
 .main-header {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 32px; padding-bottom: 16px;
+  margin-bottom: 20px; padding-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 .guide-progress {
@@ -131,6 +79,28 @@ body {
 .main-hint {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px; color: var(--text-faint);
+}
+
+/* Guide Visual */
+.guide-visual {
+  margin: 0 0 36px;
+  max-width: 700px;
+  cursor: pointer;
+}
+.guide-visual-img {
+  display: block;
+  width: 100%;
+  height: 158px;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(17,20,24,.08), 0 12px 28px rgba(17,20,24,.12);
+  transition: transform .2s, box-shadow .2s;
+}
+.guide-visual:hover .guide-visual-img {
+  transform: scale(1.004);
+  box-shadow: 0 4px 12px rgba(17,20,24,.1), 0 16px 34px rgba(17,20,24,.14);
 }
 
 /* Content Panels */
@@ -354,12 +324,10 @@ body {
 @media (max-width: 1023px) and (min-width: 768px) {
   .sidebar { width: 220px; }
   .main-content { padding: 40px 32px 64px; }
-  .compact-header { height: 240px; }
+  .guide-visual-img { height: 140px; }
 }
 @media (max-width: 767px) {
   .menu-toggle { display: flex; }
-  .compact-header { height: 200px; }
-  .compact-header-content { padding: 0 24px; }
   .sidebar {
     position: fixed; left: -300px; top: 0; z-index: 1000;
     transition: left .3s ease; background: var(--surface-canvas);
@@ -368,6 +336,8 @@ body {
   .sidebar.open { left: 0; }
   .sidebar-backdrop.open { display: block; }
   .main-content { padding: 32px 20px 48px; max-width: 100%; }
+  .guide-visual { margin-bottom: 28px; }
+  .guide-visual-img { height: 120px; }
   .dual-track { grid-template-columns: 1fr; }
   .type-cards { grid-template-columns: 1fr; }
   .sub-sections { grid-template-columns: 1fr; }
