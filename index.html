@@ -13,6 +13,7 @@
   content="A practical guide to setting up an AI agent workspace, from settings to deployment."
 >
 <link rel="stylesheet" href="styles/matrix-guide.css">
+<link rel="stylesheet" href="styles/theme-toggle.css">
 </head>
 <body>
 
@@ -28,7 +29,20 @@
   <main class="main-content">
     <div class="main-header">
       <span class="guide-progress" id="guide-progress">01 / 11</span>
-      <span class="main-hint">Click screenshots to enlarge</span>
+      <div class="main-header-tools">
+        <span class="main-hint">Click screenshots to enlarge</span>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-orb"></span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <figure class="guide-visual">
@@ -69,5 +83,6 @@
 
 <script src="scripts/matrix-guide-content.js" defer></script>
 <script src="scripts/matrix-guide.js" defer></script>
+<script src="scripts/theme-toggle.js" defer></script>
 </body>
 </html>

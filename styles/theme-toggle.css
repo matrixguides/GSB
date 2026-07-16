@@ -1,0 +1,123 @@
+/*
+  Matrix UI Guide theme layer.
+  This file owns dark-mode tokens and the CSS-built theme switch so base layout stays stable.
+*/
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f4f7fb;
+  --text-soft: rgba(244, 247, 251, .72);
+  --text-muted: rgba(244, 247, 251, .56);
+  --text-faint: rgba(244, 247, 251, .38);
+  --surface-canvas: #090d13;
+  --surface-card: #111821;
+  --surface-interactive: #182230;
+  --surface-ink: #05070b;
+  --border-subtle: rgba(244, 247, 251, .14);
+  --border-strong: rgba(244, 247, 251, .28);
+}
+html[data-theme="dark"] body {
+  background:
+    linear-gradient(180deg, rgba(69,248,130,.035), transparent 280px),
+    var(--surface-canvas);
+}
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .intro-card {
+  background: var(--surface-canvas);
+}
+html[data-theme="dark"] .screenshot-img {
+  box-shadow: 0 2px 8px rgba(0,0,0,.26), 0 18px 42px rgba(0,0,0,.36);
+}
+html[data-theme="dark"] .guide-visual {
+  box-shadow: 0 2px 8px rgba(0,0,0,.24), 0 14px 32px rgba(0,0,0,.34);
+}
+.main-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.theme-toggle {
+  width: 58px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--surface-card);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px rgba(17,20,24,.1);
+}
+.theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.theme-toggle-track::before {
+  content: "";
+  position: absolute;
+  inset: 6px auto auto 11px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--phosphor);
+  box-shadow: 8px 7px 0 rgba(14,159,73,.42), 28px 5px 0 rgba(14,159,73,.28);
+}
+.theme-toggle-orb {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffd36a;
+  box-shadow: 0 0 0 4px rgba(255,211,106,.18), 0 2px 8px rgba(17,20,24,.2);
+  transition: left .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.theme-toggle-orb::before,
+.theme-toggle-orb::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  transition: opacity .18s ease, transform .22s ease;
+}
+.theme-toggle-orb::before {
+  inset: -5px;
+  border: 1px dashed rgba(255,211,106,.58);
+}
+.theme-toggle-orb::after {
+  width: 7px;
+  height: 7px;
+  right: 3px;
+  top: 3px;
+  background: var(--surface-card);
+  opacity: 0;
+}
+html[data-theme="dark"] .theme-toggle {
+  background: #121a25;
+}
+html[data-theme="dark"] .theme-toggle:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,.26);
+}
+html[data-theme="dark"] .theme-toggle-orb {
+  left: 32px;
+  background: #dbe8ff;
+  box-shadow: 0 0 0 4px rgba(120,165,255,.12), 0 2px 8px rgba(0,0,0,.36);
+}
+html[data-theme="dark"] .theme-toggle-orb::before {
+  opacity: 0;
+  transform: scale(.72);
+}
+html[data-theme="dark"] .theme-toggle-orb::after {
+  opacity: 1;
+}
+@media (max-width: 767px) {
+  .main-header-tools { gap: 10px; }
+  .theme-toggle { width: 52px; height: 28px; }
+  .theme-toggle-orb { width: 16px; height: 16px; }
+  html[data-theme="dark"] .theme-toggle-orb { left: 30px; }
+}
